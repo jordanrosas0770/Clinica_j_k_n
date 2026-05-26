@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<div class="container mt-5">
+    <h2>Registrar paciente rápido</h2>
+    <form asp-controller="Pacientes" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nombre completo</label>
+                <input class="form-control" name="NombreCompleto" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Identificación (RUN)</label>
+                <input class="form-control" name="Identificacion" />
+            </div>
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Edad</label>
+                <input class="form-control" type="number" name="Edad" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Teléfono</label>
+                <input class="form-control" name="Telefono" />
+            </div>
+            <div class="col-md-5 mb-3">
+                <label class="form-label">Correo electrónico</label>
+                <input class="form-control" name="CorreoElectronico" />
+            </div>
+            <div class="col-12 mb-3">
+                <label class="form-label">Dirección</label>
+                <input class="form-control" name="Direccion" />
+            </div>
+            <div class="col-12 mb-3">
+                <label class="form-label">Diagnóstico / Motivo</label>
+                <textarea class="form-control" name="Diagnostico"></textarea>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Registrar paciente</button>
+        <a class="btn btn-secondary ms-2" asp-controller="Pacientes" asp-action="Index">Ver pacientes</a>
+    </form>
+</div>
